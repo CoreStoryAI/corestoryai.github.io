@@ -5,7 +5,7 @@
 # Downloads the newest release from github.com/CoreStory-Frontier/release-dist,
 # checks its SHA-256, puts corestory.exe in %LOCALAPPDATA%\CoreStory\bin (or
 # $env:CORESTORY_INSTALL_DIR) and adds that folder to your user PATH.
-# It does not accept the terms of use or send telemetry: run `corestory setup` next.
+# It sends no telemetry. Run `corestory setup` next to add a model key.
 # Needs Windows 10 (1803) or later, which ships tar.exe.
 
 & {
@@ -79,6 +79,6 @@
   if (($env:Path -split ';') -notcontains $installDir) { $env:Path = "$env:Path;$installDir" }
 
   Write-Host ""
-  Write-Host "Next: run 'corestory setup' to accept the terms of use, choose telemetry and add a model key."
+  Write-Host "Next: run 'corestory setup' to add a model key (coding agents: 'corestory setup --non-interactive')."
   Write-Host "Setup guide: https://get.corestory.ai/#setup"
 }

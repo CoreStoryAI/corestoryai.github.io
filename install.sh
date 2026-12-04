@@ -5,7 +5,7 @@
 #
 # Downloads the newest release from github.com/CoreStory-Frontier/release-dist,
 # checks its SHA-256, and puts `corestory` in ~/.local/bin (or $CORESTORY_INSTALL_DIR).
-# It does not accept the terms of use or send telemetry: run `corestory setup` next.
+# It sends no telemetry. Run `corestory setup` next to add a model key.
 set -eu
 
 REPO="CoreStory-Frontier/release-dist"
@@ -84,5 +84,5 @@ if [ "$on_path" = 0 ]; then
 fi
 
 say ""
-say "Next: run 'corestory setup' to accept the terms of use, choose telemetry and add a model key."
+say "Next: run 'corestory setup' to add a model key (coding agents: 'corestory setup --non-interactive')."
 say "Setup guide: https://get.corestory.ai/#setup"

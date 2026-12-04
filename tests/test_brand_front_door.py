@@ -105,9 +105,9 @@ require("claude plugin install corestory-local@corestory")
 require("Install CoreStory from get.corestory.ai")
 require("You accept the terms and add your model key")
 LLMS = (ROOT / "llms.txt").read_text()
-for value in ("corestory setup", "Do not accept the terms on the user's behalf", "x86_64-unknown-linux-musl", '"args":["mcp"]'):
+for value in ("corestory setup --non-interactive", "do not ask the user to run setup", "x86_64-unknown-linux-musl", '"args":["mcp"]'):
     assert value in LLMS, f"llms.txt missing: {value}"
-for dead in ("--path", "--no-watch"):
+for dead in ("--path", "--no-watch", "Do not accept the terms", "Ask the user to run `corestory setup`"):
     assert dead not in LLMS, f"llms.txt has stale flag {dead}"
 
 # One-line install for the command-line tool, on the page and for agents
