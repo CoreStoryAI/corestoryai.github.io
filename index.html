@@ -102,7 +102,7 @@
       <div class="agent-ask">
         <p class="agent-ask-label">Or tell your coding agent:</p>
         <p class="agent-ask-prompt"><code>Install CoreStory from get.corestory.ai and set it up for this repository.</code></p>
-        <p class="agent-ask-note">Your agent installs the command-line tool, runs setup and connects itself. There is no terms prompt to stop it; it only asks you for a model key if you haven&rsquo;t added one.</p>
+        <p class="agent-ask-note">Your agent installs the command-line tool, runs setup and connects itself. It only asks you for a model key if you haven&rsquo;t added one.</p>
       </div>
       <p class="dl-version" id="dl-version" hidden></p>
     </div>
@@ -230,7 +230,7 @@
         <p class="guide-note">Windows (x64), in PowerShell:</p>
 <pre><code>irm https://get.corestory.ai/install.ps1 | iex</code></pre>
         <p class="guide-note">Prefer to do it by hand? Download the archive for your platform from the <a class="release-link" href="https://github.com/CoreStory-Frontier/release-dist/releases">latest release</a> and put <code>corestory</code> on your <code>PATH</code>.</p>
-        <p>Run setup once to add your model key, then index a repository. There is no terms prompt: setup shows a notice that using CoreStory means you agree to the <a href="https://app.corestory.ai/terms">terms of use</a> and <a href="https://app.corestory.ai/privacy">privacy policy</a>.</p>
+        <p>Run setup once to add your model key, then index a repository:</p>
 <pre><code>corestory --version
 corestory setup
 cd your-repo

@@ -103,7 +103,8 @@ require("claude plugin install corestory-local@corestory")
 
 # Agent install path: hero prompt, agent instructions, and the honest setup caveat.
 require("Install CoreStory from get.corestory.ai")
-require("There is no terms prompt to stop it")
+require("runs setup and connects itself")
+assert "terms prompt" not in PAGE, "leave the terms out of the CLI copy, don't announce their absence"
 assert "You accept the terms" not in PAGE, "CLI setup has no terms step (PLOT-641)"
 assert "accept the terms and add your model key" not in PAGE, "CLI setup has no terms step (PLOT-641)"
 LLMS = (ROOT / "llms.txt").read_text()
