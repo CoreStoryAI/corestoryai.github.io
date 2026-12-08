@@ -73,6 +73,17 @@
       <a class="setup-link" href="#setup">See how to get set up ↓</a>
     </div>
     <div class="form" id="get-it">
+      <!-- ==== MOBILE TREATMENT ====
+           The app doesn't run on phones or tablets, so touch devices see a HubSpot form
+           here instead of the download block. The media query lives in get.css
+           (.mobile-only / .desktop-only) and in MOBILE_QUERY in the script below; keep them in sync. -->
+      <div class="mobile-only" id="mobile-form">
+        <h2>CoreStory runs on your computer</h2>
+        <p class="mobile-form-note">The app runs on macOS, Linux and Windows, not on phones. Leave your details and pick it up at your desk.</p>
+        <div id="hs-mobile-form"></div>
+      </div>
+      <!-- ==== END MOBILE TREATMENT ==== -->
+      <div class="desktop-only">
       <h2>Start with your own code today</h2>
       <div class="dl" id="dl-buttons">
         <!-- Hrefs start at the latest-release page and are replaced with direct
@@ -105,6 +116,7 @@
         <p class="agent-ask-note">Your agent installs the command-line tool, runs setup and connects itself. It only asks you for a model key if you haven&rsquo;t added one.</p>
       </div>
       <p class="dl-version" id="dl-version" hidden></p>
+      </div>
     </div>
   </div>
   <div class="hero-band"><div class="wrap hero-works">
@@ -309,6 +321,27 @@ cwd = "/absolute/path/to/your-repo"</code></pre>
   </div>
 </footer>
 
+<script id="mobile-form-loader">
+// Touch devices get the HubSpot form instead of the downloads. Load HubSpot's
+// script only there, so desktop visitors never fetch it.
+(function () {
+  var MOBILE_QUERY = "(hover: none) and (pointer: coarse), (max-width: 480px)";
+  if (!window.matchMedia || !window.matchMedia(MOBILE_QUERY).matches) return;
+  var s = document.createElement("script");
+  s.src = "https://js.hsforms.net/forms/embed/v2.js";
+  s.charset = "utf-8";
+  s.onload = function () {
+    if (!window.hbspt) return;
+    window.hbspt.forms.create({
+      portalId: "4909983",
+      formId: "610c6956-007d-4698-807f-63181bfa8716",
+      region: "na1",
+      target: "#hs-mobile-form"
+    });
+  };
+  document.head.appendChild(s);
+})();
+</script>
 <script id="download-resolver">
 // Resolves the download buttons to the newest published release.
 // RELEASE_REPO must be a PUBLIC GitHub repository: visitors' browsers call the
