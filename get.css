@@ -210,3 +210,18 @@ footer .agents-row{font-size:12.5px}
 .agent-ask-prompt{margin:0}
 .agent-ask-prompt code{font-size:14.5px;white-space:normal;color:#000;background:none;padding:0}
 .agent-ask-note{margin:8px 0 0;font-size:12.5px;color:var(--text2)}
+/* Mobile treatment: touch devices see the HubSpot form, not the downloads.
+   Keep this query in sync with MOBILE_QUERY in index.html. */
+.mobile-only{display:none}
+.mobile-form-note{margin:-12px 0 18px;font-size:15px;color:var(--text2)}
+@media (hover:none) and (pointer:coarse), (max-width:480px){
+  .mobile-only{display:block}
+  .desktop-only{display:none}
+  /* Headline, then the form, then the paragraph, so the form is above the fold. */
+  .hero-copy{display:contents}
+  .hero-grid{grid-template-columns:1fr;gap:24px;padding-top:40px;padding-bottom:48px}
+  .hero h1{order:1;margin-bottom:0;font-size:40px}
+  .form{order:2}
+  .hero .sub{order:3;font-size:18px}
+  .setup-link{display:none}
+}
